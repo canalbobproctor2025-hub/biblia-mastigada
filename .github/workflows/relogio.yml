@@ -4,7 +4,7 @@ name: Relógio da postagem
 
 on:
   workflow_dispatch:        # ligar na mão (e o próprio relógio se religa a cada ~5h30)
-  # LIGADO em 29/12/2026: 1 vídeo por dia às 18h (Brasília).
+  # LIGADO em 29/12/2026: 5 Reels por dia (Brasília), estreia às 18h.
   schedule:
     - cron: "23 * * * *"
 
@@ -24,7 +24,7 @@ jobs:
       TZ: America/Sao_Paulo
       IG_NUVEM: "1"
       IG_MODO: sem-pagina
-      HORARIOS: "18:00"   # separar por vírgula para mais horários
+      HORARIOS: "08:00,11:30,14:00,18:00,21:00"   # 5 Reels por dia (pedido do usuário em 29/12/2026)
       COMECA_EM: "2026-12-29T18:00"   # estreia
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
