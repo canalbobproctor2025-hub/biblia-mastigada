@@ -333,6 +333,8 @@ def agendado():
     feitos = sum(1 for d in datas if d.startswith(hoje) and d >= comeca)
     if feitos >= devidos:
         return print(f"Em dia: {feitos} post(s) hoje para {devidos} horário(s) já passados.")
+    if not pendentes(ler_json(REGISTRO)):
+        return print("Em dia: fila vazia, nada para postar.")
     if datas and (agora - datetime.fromisoformat(datas[-1])).total_seconds() < 50 * 60:
         return print("Último post há menos de 50 min: espero o próximo disparo.")
     print(f"Atrasado: {feitos} post(s) hoje para {devidos} horário(s). Postando.")
